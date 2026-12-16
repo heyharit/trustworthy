@@ -1,0 +1,183 @@
+[gd_scene load_steps=18 format=3 uid="uid://bdist01fulltrustworthy"]
+
+[ext_resource type="Script" path="res://scenes/districts/district_01/District01_Prototype.gd" id="1_proto_script"]
+[ext_resource type="Script" path="res://scripts/districts/DistrictBackground.gd" id="2_bg_script"]
+[ext_resource type="Script" path="res://scripts/districts/PlatformVisual.gd" id="3_plat_visual"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/CollapsingFloor.tscn" id="4_collapsing_floor"]
+[ext_resource type="PackedScene" path="res://scenes/entities/clerks/ClerkBarnaby.tscn" id="5_clerk_barnaby"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/SpindleStitcher.tscn" id="6_spindle_stitcher"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="7_game_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_ground"]
+size = Vector2(1800.0, 40.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_left"]
+size = Vector2(40.0, 900.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_right"]
+size = Vector2(40.0, 900.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_a"]
+size = Vector2(220.0, 24.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_b"]
+size = Vector2(180.0, 24.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_c"]
+size = Vector2(140.0, 24.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_exit"]
+size = Vector2(200.0, 28.0)
+
+[node name="District01" type="Node2D"]
+script = ExtResource("1_proto_script")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_bg_script")
+
+[node name="VeraSpawn" type="Marker2D" parent="."]
+position = Vector2(100.0, 360.0)
+
+[node name="ClerkBarnaby" parent="." instance=ExtResource("5_clerk_barnaby")]
+position = Vector2(260.0, 390.0)
+
+[node name="WorldGeometry" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(800.0, 560.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="Visual" type="Node2D" parent="WorldGeometry/Ground"]
+script = ExtResource("3_plat_visual")
+platform_size = Vector2(1800.0, 40.0)
+
+[node name="WallLeft" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(16.0, 200.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/WallLeft"]
+shape = SubResource("Shape_wall_left")
+
+[node name="Visual" type="ColorRect" parent="WorldGeometry/WallLeft"]
+position = Vector2(-20.0, -450.0)
+size = Vector2(40.0, 900.0)
+color = Color(0.16, 0.14, 0.12, 1.0)
+
+[node name="WallRight" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(1600.0, 200.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/WallRight"]
+shape = SubResource("Shape_wall_right")
+
+[node name="Visual" type="ColorRect" parent="WorldGeometry/WallRight"]
+position = Vector2(-20.0, -450.0)
+size = Vector2(40.0, 900.0)
+color = Color(0.16, 0.14, 0.12, 1.0)
+
+[node name="PlatformA" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(180.0, 420.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/PlatformA"]
+shape = SubResource("Shape_plat_a")
+
+[node name="Visual" type="Node2D" parent="WorldGeometry/PlatformA"]
+script = ExtResource("3_plat_visual")
+platform_size = Vector2(220.0, 24.0)
+
+[node name="PlatformB" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(500.0, 360.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/PlatformB"]
+shape = SubResource("Shape_plat_b")
+
+[node name="Visual" type="Node2D" parent="WorldGeometry/PlatformB"]
+script = ExtResource("3_plat_visual")
+platform_size = Vector2(180.0, 24.0)
+
+[node name="PlatformC" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(940.0, 300.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/PlatformC"]
+shape = SubResource("Shape_plat_c")
+
+[node name="Visual" type="Node2D" parent="WorldGeometry/PlatformC"]
+script = ExtResource("3_plat_visual")
+platform_size = Vector2(140.0, 24.0)
+
+[node name="ExitPlatform" type="StaticBody2D" parent="WorldGeometry"]
+position = Vector2(1440.0, 240.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldGeometry/ExitPlatform"]
+shape = SubResource("Shape_plat_exit")
+
+[node name="Visual" type="Node2D" parent="WorldGeometry/ExitPlatform"]
+script = ExtResource("3_plat_visual")
+platform_size = Vector2(200.0, 28.0)
+
+[node name="JanusArchVisual" type="Node2D" parent="WorldGeometry/ExitPlatform"]
+position = Vector2(0.0, -14.0)
+
+[node name="ArchPillarLeft" type="ColorRect" parent="WorldGeometry/ExitPlatform/JanusArchVisual"]
+position = Vector2(-40.0, -80.0)
+size = Vector2(12.0, 80.0)
+color = Color(0.75, 0.62, 0.25, 1.0)
+
+[node name="ArchPillarRight" type="ColorRect" parent="WorldGeometry/ExitPlatform/JanusArchVisual"]
+position = Vector2(28.0, -80.0)
+size = Vector2(12.0, 80.0)
+color = Color(0.75, 0.62, 0.25, 1.0)
+
+[node name="ArchHeader" type="ColorRect" parent="WorldGeometry/ExitPlatform/JanusArchVisual"]
+position = Vector2(-48.0, -96.0)
+size = Vector2(96.0, 16.0)
+color = Color(0.85, 0.72, 0.3, 1.0)
+
+[node name="ArchPortalGlow" type="ColorRect" parent="WorldGeometry/ExitPlatform/JanusArchVisual"]
+position = Vector2(-28.0, -80.0)
+size = Vector2(56.0, 80.0)
+color = Color(0.9, 0.8, 0.35, 0.3)
+
+[node name="ExitLabel" type="Label" parent="WorldGeometry/ExitPlatform"]
+offset_left = -90.0
+offset_top = -124.0
+offset_right = 90.0
+offset_bottom = -100.0
+text = "✦ JANUS-9 ARCHWAY ✦"
+horizontal_alignment = 1
+modulate = Color(1.0, 0.88, 0.35, 1.0)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="CollapsingFloor1" parent="Hazards" instance=ExtResource("4_collapsing_floor")]
+position = Vector2(660.0, 360.0)
+hazard_id = "sinking_tile_01"
+
+[node name="CollapsingFloor2" parent="Hazards" instance=ExtResource("4_collapsing_floor")]
+position = Vector2(740.0, 340.0)
+hazard_id = "sinking_tile_02"
+
+[node name="CollapsingFloor3" parent="Hazards" instance=ExtResource("4_collapsing_floor")]
+position = Vector2(820.0, 320.0)
+hazard_id = "sinking_tile_03"
+
+[node name="SpindleStitcher" parent="Hazards" instance=ExtResource("6_spindle_stitcher")]
+position = Vector2(1180.0, 260.0)
+hazard_id = "spindle_stitcher_01"
+patrol_distance = 140.0
+
+[node name="GameHUD" parent="." instance=ExtResource("7_game_hud")]

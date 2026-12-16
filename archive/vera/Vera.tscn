@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3 uid="uid://bvera0001trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/entities/vera/VeraController.gd" id="1_vera_ctrl"]
+[ext_resource type="Script" path="res://scripts/entities/vera/VeraVisual.gd" id="2_vera_visual"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_stand"]
+radius = 13.0
+height = 54.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_slide"]
+radius = 13.0
+height = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_needle"]
+radius = 180.0
+
+[node name="Vera" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_vera_ctrl")
+
+[node name="VeraVisual" type="Node2D" parent="."]
+script = ExtResource("2_vera_visual")
+
+[node name="CollisionStand" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_stand")
+
+[node name="CollisionSlide" type="CollisionShape2D" parent="."]
+position = Vector2(0.0, 13.0)
+shape = SubResource("CapsuleShape2D_slide")
+disabled = true
+
+[node name="WallClingRayLeft" type="RayCast2D" parent="."]
+target_position = Vector2(-16.0, 0.0)
+collision_mask = 1
+enabled = true
+
+[node name="WallClingRayRight" type="RayCast2D" parent="."]
+target_position = Vector2(16.0, 0.0)
+collision_mask = 1
+enabled = true
+
+[node name="NotaryNeedleRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NotaryNeedleRange"]
+shape = SubResource("CircleShape2D_needle")
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = false
+
+[node name="JumpBufferTimer" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+autostart = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -30)
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+limit_left = 0
+limit_right = 1600
+limit_bottom = 600
+limit_top = -200
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_right_margin = 0.1
+drag_top_margin = 0.15
+drag_bottom_margin = 0.15

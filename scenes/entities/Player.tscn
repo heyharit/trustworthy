@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://cplayer01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/entities/Player.gd" id="1_player_script"]
+[ext_resource type="Script" path="res://scripts/entities/PlayerVisual.gd" id="2_player_visual"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
+size = Vector2(22.0, 48.0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kill"]
+radius = 12.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player_script")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_player_visual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.0, 0.0)
+shape = SubResource("RectangleShape2D_box")
+
+[node name="StampRay" type="RayCast2D" parent="."]
+target_position = Vector2(180.0, 0.0)
+collision_mask = 4
+
+[node name="HazardDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardDetector"]
+shape = SubResource("CircleShape2D_kill")

@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://clevel01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/LevelBase.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/TrapdoorPlate.tscn" id="3_trapdoor"]
+[ext_resource type="PackedScene" path="res://scenes/core/ExitDoor.tscn" id="4_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MiniHUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_side"]
+size = Vector2(260.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_end"]
+size = Vector2(300.0, 32.0)
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("1_level_script")
+level_title = "The Trapdoor Relay"
+level_index = 1
+level_hint = "[A/D] Move   [SPACE] Jump   [E / CLICK] Stamp Pad   [R] Retry"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="MiniHUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="PlatStart" type="StaticBody2D" parent="Platforms"]
+position = Vector2(130, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/PlatStart"]
+shape = SubResource("Shape_plat_side")
+
+[node name="Visual" type="ColorRect" parent="Platforms/PlatStart"]
+position = Vector2(-130, -16)
+size = Vector2(260, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/PlatStart"]
+position = Vector2(-130, -16)
+size = Vector2(260, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="PlatEnd" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1060, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/PlatEnd"]
+shape = SubResource("Shape_plat_end")
+
+[node name="Visual" type="ColorRect" parent="Platforms/PlatEnd"]
+position = Vector2(-150, -16)
+size = Vector2(300, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/PlatEnd"]
+position = Vector2(-150, -16)
+size = Vector2(300, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="PitSpikes" type="ColorRect" parent="Platforms"]
+position = Vector2(260, 680)
+size = Vector2(650, 40)
+color = Color(0.85, 0.2, 0.15, 1)
+
+[node name="Trapdoor1" parent="." instance=ExtResource("3_trapdoor")]
+position = Vector2(360, 560)
+drop_delay = 0.45
+width = 110.0
+
+[node name="Trapdoor2" parent="." instance=ExtResource("3_trapdoor")]
+position = Vector2(560, 560)
+drop_delay = 0.4
+width = 110.0
+
+[node name="Trapdoor3" parent="." instance=ExtResource("3_trapdoor")]
+position = Vector2(760, 560)
+drop_delay = 0.35
+width = 110.0
+
+[node name="CeilingCrusher" parent="." instance=ExtResource("3_trapdoor")]
+position = Vector2(930, 300)
+drop_delay = 0.2
+width = 80.0
+is_ceiling_crusher = true
+
+[node name="ExitDoor" parent="." instance=ExtResource("4_exit")]
+position = Vector2(1140, 544)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 510)

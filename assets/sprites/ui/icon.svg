@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="28" fill="#1e1c1a"/>
+  <!-- Outer Gold Seal Rim -->
+  <circle cx="64" cy="64" r="50" fill="#2d2822" stroke="#d4af37" stroke-width="4"/>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- Red Wax Core -->
+  <circle cx="64" cy="64" r="38" fill="#8b1c1c"/>
+  <!-- Scales of Justice / Oath Needle -->
+  <path d="M64 34 L64 92" stroke="#f6d860" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 48 L84 48" stroke="#f6d860" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left Pan -->
+  <path d="M44 48 L36 68 L52 68 Z" fill="#d4af37"/>
+  <!-- Right Pan -->
+  <path d="M84 48 L76 68 L92 68 Z" fill="#d4af37"/>
+  <!-- Ink Glow Tip -->
+  <circle cx="64" cy="92" r="5" fill="#4deeea"/>
+</svg>

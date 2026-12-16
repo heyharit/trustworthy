@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ch3d317enkarw"]
+
+[ext_resource type="Script" path="res://tests/TestCompletePlaythrough.gd" id="1_test"]
+
+[node name="TestCompletePlaythrough" type="Node2D"]
+script = ExtResource("1_test")

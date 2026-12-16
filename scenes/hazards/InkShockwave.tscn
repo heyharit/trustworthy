@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cnnaevmqy8r5"]
+
+[ext_resource type="Script" path="res://scripts/hazards/InkShockwave.gd" id="1_isw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kill"]
+size = Vector2(24, 28)
+
+[node name="InkShockwave" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_isw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_kill")

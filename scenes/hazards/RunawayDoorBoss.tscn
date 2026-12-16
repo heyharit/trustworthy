@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bhw3dlxvpph6c"]
+
+[ext_resource type="Script" path="res://scripts/hazards/RunawayDoorBoss.gd" id="1_rdb"]
+[ext_resource type="PackedScene" path="res://scenes/core/ExitDoor.tscn" id="2_exit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(40, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(46, 68)
+
+[node name="RunawayDoorBoss" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_rdb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_solid")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="ExitDoor" parent="." instance=ExtResource("2_exit")]
+position = Vector2(0, 0)

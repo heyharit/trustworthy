@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=3 uid="uid://clevel05trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/LevelBase.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/AuditorBoss.tscn" id="3_boss"]
+[ext_resource type="PackedScene" path="res://scenes/core/ExitDoor.tscn" id="4_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MiniHUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_floor_left"]
+size = Vector2(400.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_floor_right"]
+size = Vector2(680.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_mid_plat"]
+size = Vector2(160.0, 24.0)
+
+[node name="Level05" type="Node2D"]
+script = ExtResource("1_level_script")
+level_title = "The Chief Auditor's Final Exam"
+level_index = 5
+level_hint = "Jump over the desk shockwaves! Close in and counter-stamp [E / CLICK] his gavel!"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="MiniHUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="FloorLeft" type="StaticBody2D" parent="Platforms"]
+position = Vector2(220, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/FloorLeft"]
+shape = SubResource("Shape_floor_left")
+
+[node name="Visual" type="ColorRect" parent="Platforms/FloorLeft"]
+position = Vector2(-200, -16)
+size = Vector2(400, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/FloorLeft"]
+position = Vector2(-200, -16)
+size = Vector2(400, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="FloorRight" type="StaticBody2D" parent="Platforms"]
+position = Vector2(860, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/FloorRight"]
+shape = SubResource("Shape_floor_right")
+
+[node name="Visual" type="ColorRect" parent="Platforms/FloorRight"]
+position = Vector2(-340, -16)
+size = Vector2(680, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/FloorRight"]
+position = Vector2(-340, -16)
+size = Vector2(680, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="MidPitSpikes" type="ColorRect" parent="Platforms"]
+position = Vector2(420, 570)
+size = Vector2(100, 30)
+color = Color(0.85, 0.2, 0.15, 1)
+
+[node name="FloatingMidPlat" type="StaticBody2D" parent="Platforms"]
+position = Vector2(640, 450)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/FloatingMidPlat"]
+shape = SubResource("Shape_mid_plat")
+
+[node name="Visual" type="ColorRect" parent="Platforms/FloatingMidPlat"]
+position = Vector2(-80, -12)
+size = Vector2(160, 24)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/FloatingMidPlat"]
+position = Vector2(-80, -12)
+size = Vector2(160, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="AuditorBoss" parent="." instance=ExtResource("3_boss")]
+position = Vector2(940, 544)
+
+[node name="ExitDoor" parent="." instance=ExtResource("4_exit")]
+position = Vector2(1140, 544)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 510)

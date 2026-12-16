@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://qmo2a1mmhxud"]
+
+[ext_resource type="Script" path="res://scripts/hazards/GravitySwitchPad.gd" id="1_gsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trig"]
+size = Vector2(60, 24)
+
+[node name="GravitySwitchPad" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_gsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_trig")

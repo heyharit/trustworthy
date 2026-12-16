@@ -1,0 +1,91 @@
+[gd_scene load_steps=8 format=3 uid="uid://clevel03trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/LevelBase.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/MovingPiston.tscn" id="3_piston"]
+[ext_resource type="PackedScene" path="res://scenes/core/ExitDoor.tscn" id="4_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MiniHUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_start"]
+size = Vector2(240.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_plat_high"]
+size = Vector2(320.0, 32.0)
+
+[node name="Level03" type="Node2D"]
+script = ExtResource("1_level_script")
+level_title = "The Crushing Elevator"
+level_index = 3
+level_hint = "Ride pistons! Press [E / CLICK] for EMERGENCY BRAKE before ceiling spikes!"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="MiniHUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="PlatStart" type="StaticBody2D" parent="Platforms"]
+position = Vector2(130, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/PlatStart"]
+shape = SubResource("Shape_plat_start")
+
+[node name="Visual" type="ColorRect" parent="Platforms/PlatStart"]
+position = Vector2(-120, -16)
+size = Vector2(240, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/PlatStart"]
+position = Vector2(-120, -16)
+size = Vector2(240, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="HighLedge" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1040, 240)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/HighLedge"]
+shape = SubResource("Shape_plat_high")
+
+[node name="Visual" type="ColorRect" parent="Platforms/HighLedge"]
+position = Vector2(-160, -16)
+size = Vector2(320, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/HighLedge"]
+position = Vector2(-160, -16)
+size = Vector2(320, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="PitSpikes" type="ColorRect" parent="Platforms"]
+position = Vector2(250, 680)
+size = Vector2(650, 40)
+color = Color(0.85, 0.2, 0.15, 1)
+
+[node name="CeilingSpikes" type="ColorRect" parent="Platforms"]
+position = Vector2(600, 100)
+size = Vector2(200, 24)
+color = Color(0.85, 0.2, 0.15, 1)
+
+[node name="Piston1" parent="." instance=ExtResource("3_piston")]
+position = Vector2(400, 480)
+y_min = 360.0
+y_max = 530.0
+cycle_speed = 190.0
+
+[node name="Piston2" parent="." instance=ExtResource("3_piston")]
+position = Vector2(680, 380)
+y_min = 220.0
+y_max = 440.0
+cycle_speed = 180.0
+start_offset = 0.5
+
+[node name="ExitDoor" parent="." instance=ExtResource("4_exit")]
+position = Vector2(1120, 224)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 510)

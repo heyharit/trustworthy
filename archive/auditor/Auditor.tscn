@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://bauditor01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/entities/auditor/AuditorController.gd" id="1_auditor_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 450.0
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_cone"]
+points = PackedVector2Array(0, 0, 300, -120, 360, 0, 300, 120)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 16.0
+height = 64.0
+
+[node name="Auditor" type="Node2D"]
+script = ExtResource("1_auditor_script")
+
+[node name="VisualPlaceholder" type="ColorRect" parent="."]
+position = Vector2(-16.0, -32.0)
+size = Vector2(32.0, 64.0)
+color = Color(0.85, 0.1, 0.1, 0.85)
+
+[node name="RedTapeRibbons" type="Node2D" parent="."]
+
+[node name="Ribbon1" type="ColorRect" parent="RedTapeRibbons"]
+position = Vector2(-22.0, -10.0)
+size = Vector2(44.0, 4.0)
+color = Color(0.95, 0.2, 0.15, 0.9)
+
+[node name="Ribbon2" type="ColorRect" parent="RedTapeRibbons"]
+position = Vector2(-20.0, 10.0)
+size = Vector2(40.0, 4.0)
+color = Color(0.95, 0.2, 0.15, 0.9)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visible = false
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="AuditCone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AuditCone"]
+shape = SubResource("ConvexPolygonShape2D_cone")
+
+[node name="AuditConeVisual" type="Polygon2D" parent="AuditCone"]
+color = Color(0.9, 0.75, 0.2, 0.15)
+polygon = PackedVector2Array(0, 0, 300, -120, 360, 0, 300, 120)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 20.0
+target_desired_distance = 30.0
+
+[node name="AmnestyTimer" type="Timer" parent="."]
+wait_time = 90.0
+one_shot = true
+autostart = false

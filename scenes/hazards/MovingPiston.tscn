@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cpvfmjknj2alb"]
+
+[ext_resource type="Script" path="res://scripts/hazards/MovingPiston.gd" id="1_mp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(140, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kill"]
+size = Vector2(136, 16)
+
+[node name="MovingPiston" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_mp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_solid")
+
+[node name="KillArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillArea"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_kill")

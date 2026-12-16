@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://clevel02trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/LevelBase.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/RunawayDoorBoss.tscn" id="3_rdb"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MiniHUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_floor"]
+size = Vector2(1160.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(24.0, 160.0)
+
+[node name="Level02" type="Node2D"]
+script = ExtResource("1_level_script")
+level_title = "The Chasing Door"
+level_index = 2
+level_hint = "Jump rolling boxes! Leap over the charge & stamp while stunned!"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="MiniHUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Platforms"]
+position = Vector2(640, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Floor"]
+shape = SubResource("Shape_floor")
+
+[node name="Visual" type="ColorRect" parent="Platforms/Floor"]
+position = Vector2(-580, -16)
+size = Vector2(1160, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/Floor"]
+position = Vector2(-580, -16)
+size = Vector2(1160, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1120, 480)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/RightWall"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="ColorRect" parent="Platforms/RightWall"]
+position = Vector2(-12, -80)
+size = Vector2(24, 160)
+color = Color(0.18, 0.16, 0.14, 1)
+
+[node name="RunawayDoorBoss" parent="." instance=ExtResource("3_rdb")]
+position = Vector2(600, 544)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(140, 510)

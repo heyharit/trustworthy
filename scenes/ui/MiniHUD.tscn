@@ -1,0 +1,141 @@
+[gd_scene load_steps=2 format=3 uid="uid://cminihud01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/ui/MiniHUD.gd" id="1_hud_script"]
+
+[node name="MiniHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud_script")
+
+[node name="TopCenter" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 15.0
+offset_right = 400.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="StageLabel" type="Label" parent="TopCenter"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "STAGE 1: THE LYING FLOOR"
+horizontal_alignment = 1
+modulate = Color(1, 0.88, 0.35, 1)
+
+[node name="CovenantLabel" type="Label" parent="TopCenter"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "⚠ COVENANT: JUMPING STRICTLY FORBIDDEN"
+horizontal_alignment = 1
+modulate = Color(1, 0.4, 0.2, 1)
+
+[node name="TopLeft" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+
+[node name="DeathsLabel" type="Label" parent="TopLeft"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 16
+text = "DEATHS: 0"
+modulate = Color(0.85, 0.3, 0.3, 1)
+
+[node name="BottomCenter" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -50.0
+offset_right = 450.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HintLabel" type="Label" parent="BottomCenter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 14
+text = "[A/D] Move   [SPACE] Jump   [E or CLICK] Oath Seal   [R] Retry"
+horizontal_alignment = 1
+modulate = Color(0.7, 0.65, 0.55, 0.85)
+
+[node name="DeathBanner" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -60.0
+offset_right = 300.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="ColorRect" parent="DeathBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.02, 0.02, 0.92)
+
+[node name="Border" type="ColorRect" parent="DeathBanner"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+color = Color(0.9, 0.15, 0.15, 1)
+
+[node name="BorderBottom" type="ColorRect" parent="DeathBanner"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.9, 0.15, 0.15, 1)
+
+[node name="VBox" type="VBoxContainer" parent="DeathBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="DeathBanner/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "⚖ CONTRACT FRACTURED! ⚖"
+horizontal_alignment = 1
+modulate = Color(1, 0.2, 0.2, 1)
+
+[node name="Reason" type="Label" parent="DeathBanner/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "BREACH OF UNCONDITIONAL SUBSTRATE"
+horizontal_alignment = 1
+modulate = Color(1, 0.9, 0.8, 1)

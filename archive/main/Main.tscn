@@ -1,0 +1,201 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmain001trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/Main.gd" id="1_main_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/vera/Vera.tscn" id="2_vera"]
+[ext_resource type="Script" path="res://scripts/ui/NotaryNeedleUI.gd" id="3_needle_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TrustLedgerUI.tscn" id="4_ledger_ui"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main_script")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="DistrictContainer" type="Node2D" parent="World"]
+
+[node name="Entities" type="Node2D" parent="World"]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="NeedleUILayer" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("3_needle_ui")
+
+[node name="RootContainer" type="Control" parent="NeedleUILayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="DesirePanel" type="PanelContainer" parent="NeedleUILayer/RootContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -320.0
+offset_top = 40.0
+offset_right = 320.0
+offset_bottom = 160.0
+
+[node name="VBox" type="VBoxContainer" parent="NeedleUILayer/RootContainer/DesirePanel"]
+layout_mode = 2
+
+[node name="HazardNameLabel" type="Label" parent="NeedleUILayer/RootContainer/DesirePanel/VBox"]
+text = "HAZARD NAME"
+modulate = Color(0.9, 0.78, 0.2, 1.0)
+
+[node name="DesireSymbol" type="Label" parent="NeedleUILayer/RootContainer/DesirePanel/VBox"]
+text = "◈"
+
+[node name="DesireLabel" type="RichTextLabel" parent="NeedleUILayer/RootContainer/DesirePanel/VBox"]
+custom_minimum_size = Vector2(600.0, 60.0)
+bbcode_enabled = true
+text = "[i]I want something.[/i]"
+
+[node name="ClauseCarousel" type="HBoxContainer" parent="NeedleUILayer/RootContainer"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -220.0
+
+[node name="RingAntecedent" type="VBoxContainer" parent="NeedleUILayer/RootContainer/ClauseCarousel"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="NeedleUILayer/RootContainer/ClauseCarousel/RingAntecedent"]
+text = "IF"
+modulate = Color(0.5, 0.8, 0.5, 1.0)
+
+[node name="RingConsequent" type="VBoxContainer" parent="NeedleUILayer/RootContainer/ClauseCarousel"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="NeedleUILayer/RootContainer/ClauseCarousel/RingConsequent"]
+text = "THEN"
+modulate = Color(0.5, 0.7, 0.9, 1.0)
+
+[node name="RingLimitation" type="VBoxContainer" parent="NeedleUILayer/RootContainer/ClauseCarousel"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="NeedleUILayer/RootContainer/ClauseCarousel/RingLimitation"]
+text = "LEST"
+modulate = Color(0.9, 0.5, 0.3, 1.0)
+
+[node name="SelectedClauses" type="VBoxContainer" parent="NeedleUILayer/RootContainer"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_right = 300.0
+
+[node name="InkCostLabel" type="Label" parent="NeedleUILayer/RootContainer/SelectedClauses"]
+text = "INK COST: 0 / 10"
+modulate = Color(0.9, 0.78, 0.2, 1.0)
+
+[node name="ComboHintLabel" type="Label" parent="NeedleUILayer/RootContainer/SelectedClauses"]
+visible = false
+text = "✦ ALCHEMY: Safe Harbor"
+modulate = Color(0.8, 0.6, 1.0, 1.0)
+
+[node name="AlignmentWheel" type="Control" parent="NeedleUILayer/RootContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+
+[node name="WheelVisual" type="ColorRect" parent="NeedleUILayer/RootContainer/AlignmentWheel"]
+position = Vector2(-50.0, -50.0)
+size = Vector2(100.0, 100.0)
+color = Color(0.15, 0.12, 0.08, 0.85)
+
+[node name="Needle" type="Control" parent="NeedleUILayer/RootContainer/AlignmentWheel"]
+layout_mode = 1
+pivot_offset = Vector2(0.0, 0.0)
+
+[node name="NeedleVisual" type="ColorRect" parent="NeedleUILayer/RootContainer/AlignmentWheel/Needle"]
+position = Vector2(-2.0, -50.0)
+size = Vector2(4.0, 50.0)
+color = Color(0.9, 0.78, 0.2, 1.0)
+
+[node name="SweetSpotMarker" type="ColorRect" parent="NeedleUILayer/RootContainer/AlignmentWheel"]
+position = Vector2(-2.0, -50.0)
+size = Vector2(4.0, 10.0)
+color = Color(0.2, 0.9, 0.3, 0.8)
+
+[node name="SealHint" type="Label" parent="NeedleUILayer/RootContainer/AlignmentWheel"]
+position = Vector2(-60.0, 55.0)
+text = "[ ENTER ] to SEAL"
+modulate = Color(0.9, 0.9, 0.9, 0.8)
+
+[node name="TimeBudgetBar" type="ProgressBar" parent="NeedleUILayer/RootContainer"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_bottom = 8.0
+value = 100.0
+modulate = Color(0.9, 0.78, 0.2, 1.0)
+show_percentage = false
+
+[node name="FractureOverlay" type="Control" parent="NeedleUILayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ChromaticFlash" type="ColorRect" parent="NeedleUILayer/FractureOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1.0, 0.05, 0.05, 0.0)
+
+[node name="FractureText" type="Label" parent="NeedleUILayer/FractureOverlay"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -30.0
+offset_right = 200.0
+offset_bottom = 30.0
+text = "CONTRACT FRACTURE"
+modulate = Color(1.0, 0.2, 0.2, 1.0)
+horizontal_alignment = 1
+
+[node name="SealOverlay" type="Control" parent="NeedleUILayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="GoldenFlash" type="ColorRect" parent="NeedleUILayer/SealOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.9, 0.78, 0.2, 0.5)
+
+[node name="TrustLedgerUI" parent="." instance=ExtResource("4_ledger_ui")]

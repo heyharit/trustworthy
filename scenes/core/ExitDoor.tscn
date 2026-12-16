@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cexitdoor01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/ExitDoor.gd" id="1_exit_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(36.0, 64.0)
+
+[node name="ExitDoor" type="Area2D"]
+script = ExtResource("1_exit_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.0, -32.0)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ExitLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -95.0
+offset_right = 60.0
+offset_bottom = -75.0
+text = "✦ EXIT ✦"
+horizontal_alignment = 1
+modulate = Color(1.0, 0.88, 0.35, 1.0)

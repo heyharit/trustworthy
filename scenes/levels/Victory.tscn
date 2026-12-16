@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvictory01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/Victory.gd" id="1_vic_script"]
+
+[node name="Victory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vic_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -140.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "✦ MUNICIPAL CONTRACT REWRITTEN ✦"
+horizontal_alignment = 1
+modulate = Color(1.0, 0.88, 0.35, 1)
+
+[node name="Subtitle" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "You taught reality to stop lying."
+horizontal_alignment = 1
+modulate = Color(0.8, 0.75, 0.65, 1)
+
+[node name="DeathsLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CIVIC CASUALTIES: 0 DEATHS"
+horizontal_alignment = 1
+modulate = Color(0.9, 0.3, 0.3, 1)
+
+[node name="RestartPrompt" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "[ SPACE or ENTER ]  RE-AUDIT REALITY (PLAY AGAIN)"
+horizontal_alignment = 1
+modulate = Color(0.5, 0.8, 0.5, 1)

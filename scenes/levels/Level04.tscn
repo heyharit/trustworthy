@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3 uid="uid://clevel04trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/core/LevelBase.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/GravitySwitchPad.tscn" id="3_gsp"]
+[ext_resource type="PackedScene" path="res://scenes/core/ExitDoor.tscn" id="4_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MiniHUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="Shape_start_plat"]
+size = Vector2(260.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="Shape_ceiling_plat"]
+size = Vector2(1000.0, 32.0)
+
+[node name="Level04" type="Node2D"]
+script = ExtResource("1_level_script")
+level_title = "Gravity Switchboard"
+level_index = 4
+level_hint = "Step on the switch to flip gravity! Hop over ceiling scanners to the inverted door!"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="MiniHUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="StartPlat" type="StaticBody2D" parent="Platforms"]
+position = Vector2(140, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StartPlat"]
+shape = SubResource("Shape_start_plat")
+
+[node name="Visual" type="ColorRect" parent="Platforms/StartPlat"]
+position = Vector2(-130, -16)
+size = Vector2(260, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="TopLip" type="ColorRect" parent="Platforms/StartPlat"]
+position = Vector2(-130, -16)
+size = Vector2(260, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="FloorSpikes" type="ColorRect" parent="Platforms"]
+position = Vector2(270, 560)
+size = Vector2(950, 24)
+color = Color(0.85, 0.2, 0.15, 1)
+
+[node name="CeilingPlat" type="StaticBody2D" parent="Platforms"]
+position = Vector2(700, 140)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/CeilingPlat"]
+shape = SubResource("Shape_ceiling_plat")
+
+[node name="Visual" type="ColorRect" parent="Platforms/CeilingPlat"]
+position = Vector2(-500, -16)
+size = Vector2(1000, 32)
+color = Color(0.24, 0.22, 0.2, 1)
+
+[node name="BottomLip" type="ColorRect" parent="Platforms/CeilingPlat"]
+position = Vector2(-500, 12)
+size = Vector2(1000, 4)
+color = Color(0.75, 0.7, 0.62, 1)
+
+[node name="CeilingSpikesLeft" type="ColorRect" parent="Platforms"]
+position = Vector2(60, 140)
+size = Vector2(140, 24)
+color = Color(0.85, 0.2, 0.15, 1)
+
+[node name="GravitySwitchPad" parent="." instance=ExtResource("3_gsp")]
+position = Vector2(220, 550)
+
+[node name="InvertedExitDoor" parent="." instance=ExtResource("4_exit")]
+position = Vector2(1100, 156)
+scale = Vector2(1, -1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 510)

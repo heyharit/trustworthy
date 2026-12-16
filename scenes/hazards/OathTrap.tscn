@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://boathtrap01trustworthy"]
+
+[ext_resource type="Script" path="res://scripts/hazards/OathTrap.gd" id="1_trap_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(80.0, 20.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(160.0, 100.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kill"]
+size = Vector2(76.0, 18.0)
+
+[node name="OathTrap" type="AnimatableBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_trap_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_solid")
+
+[node name="TriggerArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="TriggerCollision" type="CollisionShape2D" parent="TriggerArea"]
+position = Vector2(0.0, -40.0)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="KillArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="KillCollision" type="CollisionShape2D" parent="KillArea"]
+shape = SubResource("RectangleShape2D_kill")

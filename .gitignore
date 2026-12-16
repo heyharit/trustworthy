@@ -1,0 +1,7 @@
+## TRUSTWORTHY .gitignore
+.godot/
+*.import
+*.tmp
+*.log
+export_presets.cfg
+TRUSTWORTHY_GDD_Master_Index.md
